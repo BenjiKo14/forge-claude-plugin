@@ -45,7 +45,7 @@ Quand tu as besoin de contexte avant de coder :
 
 La documentation sert de carte. Elle ne remplace jamais le code, les tests, les plans actifs ni les décisions explicites de l'utilisateur.
 
-## Roster — 10 agents
+## Roster — 11 agents
 
 | Agent | Rôle |
 |---|---|
@@ -57,6 +57,7 @@ La documentation sert de carte. Elle ne remplace jamais le code, les tests, les 
 | `code-reviewer` | Qualité, maintenabilité, conventions |
 | `spec-reviewer` | Conformité spec/plan |
 | `security-reviewer` | Auth, secrets, données, rate limiting |
+| `qa-web` | QA navigateur (Playwright) des projets web — erreurs console/réseau, screenshots du rendu (requiert le bloc `qa` du profil) |
 | `doc-keeper` | Documentation du projet |
 | `memory-curator` | Journal → décisions/gotchas |
 

@@ -44,6 +44,8 @@ Construire une proposition sur le schéma du template `${CLAUDE_PLUGIN_ROOT}/tem
 
 N'inclure que les étapes de gate réellement détectées (adapter les commandes : `npm`, `pytest`, `make`…). Montrer la proposition à l'utilisateur, poser UNE question par point incertain (branche de travail, étape lint bloquante ou non), et attendre validation avant d'écrire.
 
+**Si le projet est du web** (framework front détecté, serveur dev, pages HTML) : proposer aussi le bloc optionnel `qa` (`baseUrl`, `startCommand`, `readyPath`, `journeys` avec les parcours critiques). Expliquer l'intérêt : l'agent `qa-web` teste alors les chantiers UI dans un vrai navigateur — détection des erreurs console/réseau et screenshots pour vérifier les alignements et le rendu visuel. C'est très utile ; ne l'imposer jamais, mais le recommander.
+
 ## Étape 3 — Écrire
 
 1. Écrire `.claude/forge.json` validé.

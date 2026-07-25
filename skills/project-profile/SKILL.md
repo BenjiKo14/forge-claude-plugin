@@ -25,7 +25,15 @@ Forge est agnostique du projet. Tout fait projet-spécifique — stack, branches
   "conventions": "CLAUDE.md",
   "docsDir": "docs",
   "pipelineDir": "docs/pipeline",
-  "memoryDir": "docs/memory"
+  "memoryDir": "docs/memory",
+  "qa": {
+    "baseUrl": "http://localhost:3000",
+    "startCommand": "npm run dev",
+    "readyPath": "/",
+    "journeys": [
+      { "name": "landing", "path": "/", "expect": "la page s'affiche, aucune erreur console" }
+    ]
+  }
 }
 ```
 
@@ -40,6 +48,7 @@ Forge est agnostique du projet. Tout fait projet-spécifique — stack, branches
 | `docsDir` | Racine de la documentation projet (par défaut `docs`) — doc projet (architecture, ROADMAP.md…) à la racine, entretenue par doc-keeper |
 | `pipelineDir` | Espace d'écriture des agents (par défaut `docs/pipeline`) — specs dans `<pipelineDir>/specs/`, plans dans `<pipelineDir>/plans/`, journal par chantier dans `<pipelineDir>/journal/`, rapports de review dans `<pipelineDir>/reviews/` |
 | `memoryDir` | Répertoire de la mémoire persistante (par défaut `docs/memory` — journal, décisions, gotchas — voir `forge:project-memory`) |
+| `qa` (optionnel) | QA navigateur pour les projets **web** : `baseUrl`, `startCommand`, `readyPath`, `journeys` (`{name, path, expect}` — les parcours critiques). Consommé par l'agent `qa-web` (Playwright) : détection des erreurs console/réseau et screenshots pour vérifier les alignements et le rendu visuel. Recommandé dès que le projet a une UI web |
 
 ## Quand le créer
 

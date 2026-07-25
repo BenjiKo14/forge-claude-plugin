@@ -174,11 +174,11 @@ Un même BLOCKER qui revient deux fois après fix = escalade.
 
 ## Phase 3.5 - QA UI (optionnelle)
 
-Si le projet a des parcours UI critiques **et** un outil de QA (smoke tests navigateur, suite e2e, checklist manuelle documentée), lance-le sur les parcours touchés par la slice ; sinon saute cette phase et note `QA: skipped (no UI flows / no QA tooling)` dans le journal.
+Si le profil `.claude/forge.json` a un bloc `qa` (projet web), dispatcher l'agent `qa-web` sur les parcours touchés par la slice : vérification en vrai navigateur, erreurs console/réseau, screenshots pour contrôler alignements et rendu visuel, verdict GO/NO-GO. À défaut, si le projet a un autre outil de QA (suite e2e, checklist manuelle documentée), le lancer ; sinon sauter cette phase et noter `QA: skipped (no qa profile / no QA tooling)` dans le journal.
 
 Si une QA existe :
 
-- `auto` par défaut en autonome : lancer l'outil de QA du projet.
+- `auto` par défaut en autonome : dispatcher `qa-web` (ou l'outil de QA du projet).
 - `guided` : l'orchestrateur pilote le navigateur et demande verdicts scénario par scénario.
 - `manual` : l'utilisateur teste une checklist, puis l'orchestrateur formalise le rapport.
 

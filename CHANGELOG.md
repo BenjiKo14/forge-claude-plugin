@@ -1,5 +1,13 @@
 # Changelog — plugin forge
 
+## [1.1.0] - 2026-07-25
+
+QA navigateur pour les projets web (demande utilisateur).
+
+- **Nouvel agent `qa-web`** (11 agents) : généralisation du qa-playwright de tradlive — vérifie les parcours critiques dans un vrai navigateur (Playwright MCP ou specs jetables), détecte les erreurs console/réseau, prend des screenshots systématiques pour contrôler les alignements, espacements et le rendu visuel, et émet un verdict GO/NO-GO avec rapport dans `<pipelineDir>/reviews/`.
+- **Nouveau bloc optionnel `qa` du profil** (`baseUrl`, `startCommand`, `readyPath`, `journeys`) : `/forge:init` le recommande quand il détecte un projet web.
+- La phase QA de `running-a-slice` dispatche `qa-web` quand le bloc `qa` existe (modes auto/guided/manual conservés).
+
 ## [1.0.1] - 2026-07-25
 
 Trois règles de workflow explicitées (demande utilisateur) :

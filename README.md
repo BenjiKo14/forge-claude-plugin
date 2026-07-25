@@ -46,6 +46,8 @@ Toute la spécificité projet vit dans un fichier par repo, généré par `/forg
 
 Sans profil, le gate auto-détecte les étapes (scripts npm `test`/`lint`/`build`, pytest si projet Python).
 
+**Projet web ?** Ajoute le bloc optionnel `qa` au profil (`baseUrl`, `startCommand`, `readyPath`, `journeys`) : l'agent `qa-web` teste alors les chantiers UI dans un vrai navigateur (Playwright) — détection des erreurs console/réseau et screenshots pour vérifier les alignements et le rendu visuel. `/forge:init` le recommande automatiquement quand il détecte un projet web.
+
 ## La convention `docs/` — doc projet séparée de la doc des workflows
 
 Toutes les infos du projet vivent dans son dossier `docs/`, mais la documentation du projet et les artefacts de workflow des agents sont **séparés** : les agents n'écrivent jamais directement à la racine de `docs/`.
@@ -64,9 +66,9 @@ docs/                      ← documentation du projet (docsDir)
 
 `/forge:init` crée cette arborescence ; le hook session-start rejoue la mémoire depuis `memoryDir` à chaque session.
 
-## Inventaire (v1.0.1)
+## Inventaire (v1.1.0)
 
-### Agents (10)
+### Agents (11)
 
 | Agent | Rôle |
 |---|---|
@@ -78,6 +80,7 @@ docs/                      ← documentation du projet (docsDir)
 | code-reviewer | Qualité du diff contre les rules et conventions du projet |
 | spec-reviewer | Conformité implémentation ↔ spec, sans scope creep |
 | security-reviewer | Checklist sécurité du diff (secrets, auth, exposition) |
+| qa-web | QA navigateur (Playwright) des projets web — erreurs console/réseau, screenshots pour vérifier alignements et rendu |
 | doc-keeper | Mise à jour de la doc projet en fin de chantier |
 | memory-curator | Distille le journal en décisions et gotchas durables |
 
