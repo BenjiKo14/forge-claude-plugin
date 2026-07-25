@@ -1,5 +1,13 @@
 # Changelog — plugin forge
 
+## [1.0.1] - 2026-07-25
+
+Trois règles de workflow explicitées (demande utilisateur) :
+
+- **Chemin court** (`using-forge`) : une demande explicite d'un petit changement précis (typo, libellé, ajustement visuel, config, fix trivial) ne déclenche PAS le pipeline — changement direct, vérification proportionnée, commit propre.
+- **Branches feature obligatoires** (`rules/git.md`, `commit-conventions`) : toute feature se développe sur une branche `feat/*` partant de la `workBranch` ; merge vers `workBranch` après gate vert et reviews ; `workBranch` → `mainBranch` uniquement sur demande explicite. La `workBranch` n'est plus un lieu de développement par défaut.
+- Pas de tests pour le purement visuel : déjà encodé en v1.0.0 (`rules/testing.md`, `test-driven-development`), inchangé.
+
 ## [1.0.0] - 2026-07-25
 
 Naissance du plugin. Généralisation du squelette méthodologique du plugin `tradlive` (v1.4.3) en toolkit agnostique du projet.

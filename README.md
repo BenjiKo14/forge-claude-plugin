@@ -64,7 +64,7 @@ docs/                      ← documentation du projet (docsDir)
 
 `/forge:init` crée cette arborescence ; le hook session-start rejoue la mémoire depuis `memoryDir` à chaque session.
 
-## Inventaire (v1.0.0)
+## Inventaire (v1.0.1)
 
 ### Agents (10)
 

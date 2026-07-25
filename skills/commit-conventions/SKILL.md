@@ -89,7 +89,7 @@ Un concern par commit. Pas de commit fourre-tout « divers ajustements ».
 
 Les branches viennent du profil `.claude/forge.json` :
 
-- **`feat/*`** = branches feature. On travaille ici, en partant de la branche de travail.
+- **`feat/*`** = branches feature. **Toute feature se développe ici**, en partant de la branche de travail — jamais directement sur la `workBranch` (seule exception : un petit changement explicitement demandé). Merge vers la `workBranch` après gate vert et reviews.
 - **`workBranch`** (défaut `dev`) = intégration/staging. C'est la cible des merges et des PR.
 - **`mainBranch`** (défaut `main`) = production, protégée. **JAMAIS merger workBranch → mainBranch sans demande explicite de l'utilisateur.** Un push sur cette branche déploie ou publie — uniquement après accord explicite et actuel.
 

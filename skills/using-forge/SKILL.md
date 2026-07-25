@@ -18,11 +18,12 @@ Point d'entrée de tout travail de code sur un projet équipé de forge. Le pipe
 Au début d'un travail, déterminer :
 
 1. **Profil projet disponible ?** Lire `.claude/forge.json` (voir `forge:project-profile`). S'il n'existe pas, proposer `/forge:init` ; le gate tourne quand même en auto-détection.
-2. **Cadrage nécessaire ?** Oui par défaut pour feature, comportement, API, UI, bug ambigu. Utiliser `forge:brainstorming`.
-3. **Type de travail ?** spec/plan, slice, debug, review, test, doc, plugin méta.
-4. **Parallélisme possible ?** Chercher slices/lanes indépendantes. Si oui, utiliser `forge:dispatching-parallel-agents` et/ou `forge:running-a-slice` avec `parallelism`.
-5. **Isolation requise ?** Toute écriture concurrente demande un workspace isolé ou un worktree via `forge:using-git-worktrees`.
-6. **Vérification finale ?** `forge:verification-before-completion` + gate.
+2. **Chemin court ?** Si l'utilisateur demande **explicitement un petit changement précis** (typo, libellé, ajustement visuel, config, fix trivial dont la cause est évidente), NE PAS lancer le pipeline : pas de brainstorming, pas de spec, pas de plan, pas de slice. Faire le changement directement, avec une vérification proportionnée (gate ou suite ciblée si du code est touché, vérification visuelle si purement visuel) et un commit propre.
+3. **Cadrage nécessaire ?** Oui par défaut pour feature, comportement, API, UI, bug ambigu. Utiliser `forge:brainstorming`.
+4. **Type de travail ?** spec/plan, slice, debug, review, test, doc, plugin méta.
+5. **Parallélisme possible ?** Chercher slices/lanes indépendantes. Si oui, utiliser `forge:dispatching-parallel-agents` et/ou `forge:running-a-slice` avec `parallelism`.
+6. **Isolation requise ?** Toute écriture concurrente demande un workspace isolé ou un worktree via `forge:using-git-worktrees`.
+7. **Vérification finale ?** `forge:verification-before-completion` + gate.
 
 ## Principes
 

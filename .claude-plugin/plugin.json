@@ -1,6 +1,6 @@
 {
   "name": "forge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Toolkit générique d'ingénierie pour coder efficacement sur n'importe quel projet : 10 agents spécialistes (architect, plan-writer, test-writer, developer, debugger, code-reviewer, spec-reviewer, security-reviewer, doc-keeper, memory-curator) + 21 skills (pipeline brainstorming → spec → plan → slices TDD → reviews, profil projet .claude/forge.json, parallélisme contrôlé via dispatching-parallel-agents/subagent-driven-development/using-git-worktrees, TDD pragmatique, debugging systématique, vérification avant complétion, mémoire projet persistante, méta plugin) + 11 commandes (/forge:init, status, slice, slice-resume, check, debug, review, remember, journal, new-skill, lint) + 3 rules toujours actives (git, testing, security) + 7 hooks (digest mémoire au session-start, block-rm/no-verify/secrets/large-files, warn-direct-main-push, rappel de maintenance plugin) + gate mécanique config-driven (étapes test/lint/build définies par projet dans .claude/forge.json, auto-détection sans profil).",
   "author": {
     "name": "Benjamin Koffler"
