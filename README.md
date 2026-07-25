@@ -7,9 +7,9 @@ Extrait du plugin `tradlive` (lui-même dérivé du pattern « superpowers ») :
 ## Démarrage rapide
 
 ```bash
-# 1. Installer le plugin (marketplace locale)
-claude plugin marketplace add C:\Users\Benjamin\Documents\forge-plugin
-claude plugin install forge
+# 1. Installer le plugin (depuis GitHub, ou un clone local)
+claude plugin marketplace add BenjiKo14/forge-claude-plugin
+claude plugin install forge@forge-claude-plugin
 
 # 2. Dans un projet, générer le profil
 /forge:init

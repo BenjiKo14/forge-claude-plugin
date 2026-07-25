@@ -7,7 +7,7 @@ description: MUST use avant d'éditer le manifest, les agents, skills, hooks, co
 
 Le plugin forge se décrit lui-même à **trois endroits à la fois**. Ajouter un skill et en oublier deux, et le manifest ment. Ce skill est la checklist qui garde chaque auto-description cohérente quand on touche au plugin, et la discipline pour committer proprement.
 
-Il gouverne les éditions du *plugin forge lui-même* (`C:\Users\Benjamin\Documents\forge-plugin`) — pas le code des projets qui l'utilisent. Le hook `hooks/remind-plugin-maintenance` rappelle ce skill à chaque Edit/Write sur un artefact du plugin — boucle fermée : le rappel pointe ici, et ce skill décrit quoi faire.
+Il gouverne les éditions du *plugin forge lui-même* (la racine du repo du plugin, celle qui contient `.claude-plugin/plugin.json`) — pas le code des projets qui l'utilisent. Le hook `hooks/remind-plugin-maintenance` rappelle ce skill à chaque Edit/Write sur un artefact du plugin — boucle fermée : le rappel pointe ici, et ce skill décrit quoi faire.
 
 ## Déclencheurs
 
